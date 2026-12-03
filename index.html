@@ -1096,14 +1096,15 @@ a:hover {
         <span>DigitAll Goods</span>
       </a>
       <nav class="nav-links" aria-label="Разделы справочника">
-        <a href="#setup-2fa">Включить 2FA</a>
+        <a href="#setup-2fa">2FA</a>
         <a href="#backup-codes">Коды</a>
         <a href="#reset-2fa">Сброс 2FA</a>
         <a href="#change-password">Пароль и почта</a>
         <a href="#console-login">PS4 и PS5</a>
         <a href="#console-sharing">Общий доступ</a>
         <a href="#faq">Ошибки</a>
-        <a href="#extra">Игры и замок</a>
+        <a href="#console-dns">DNS и игры</a>
+        <a href="#extra">Памятка</a>
       </nav>
     </div>
   </header>
@@ -1188,8 +1189,14 @@ a:hover {
             <span class="index-row__desc">«Не удалось подключиться к серверу», неверный пароль, нет письма на почту, не пускает с консоли</span>
             <span class="index-row__action">Решить ошибку</span>
           </a>
-          <a class="index-row" href="#extra">
+          <a class="index-row" href="#console-dns">
             <span class="index-row__num">09</span>
+            <span class="index-row__title">Пустая библиотека, PS Store и DNS</span>
+            <span class="index-row__desc">Не грузит магазин или библиотеку на PS4, заблокированы Fortnite, MK1 и другие игры</span>
+            <span class="index-row__action">Настроить DNS</span>
+          </a>
+          <a class="index-row" href="#extra">
+            <span class="index-row__num">10</span>
             <span class="index-row__title">Замок на игре, лицензии и чек-лист</span>
             <span class="index-row__desc">Как скачивать игры, что делать с замком и какие данные нужны для заказа подписки</span>
             <span class="index-row__action">Читать памятку</span>
@@ -1603,9 +1610,10 @@ a:hover {
           <p class="section-opener__lead">Выберите вашу модель приставки: интерфейс и названия пунктов немного отличаются.</p>
         </div>
 
+        <div class="switcher-scope">
         <div class="switcher-bar" role="tablist" aria-label="Выбор модели консоли">
-          <button type="button" class="switcher-btn" role="tab" id="tab-ps5" aria-selected="true" aria-controls="panel-ps5" data-target="ps5">PlayStation 5</button>
-          <button type="button" class="switcher-btn" role="tab" id="tab-ps4" aria-selected="false" aria-controls="panel-ps4" data-target="ps4">PlayStation 4</button>
+          <button type="button" class="switcher-btn" role="tab" id="tab-ps5" aria-selected="true" aria-controls="panel-ps5">PlayStation 5</button>
+          <button type="button" class="switcher-btn" role="tab" id="tab-ps4" aria-selected="false" aria-controls="panel-ps4">PlayStation 4</button>
         </div>
 
         <!-- PS5 Panel -->
@@ -1711,10 +1719,11 @@ a:hover {
             </li>
           </ol>
         </div>
+        </div>
       </div>
     </section>
 
-    <!-- Section 5: Console Sharing -->
+    <!-- Section 7: Console Sharing -->
     <section class="guide-section" id="console-sharing" aria-labelledby="h-sharing">
       <div class="container">
         <div class="section-opener">
@@ -1804,14 +1813,164 @@ a:hover {
           <article class="faq-item faq-item--full">
             <div>
               <h3>4. Не входит в аккаунт или в PlayStation Network с самой консоли</h3>
-              <p>Чаще всего это происходит на свежих аккаунтах, где ещё не подтверждён email или не приняты новые правила Sony. Войдите в аккаунт через браузер с телефона или ПК на <a href="https://www.playstation.com" target="_blank" rel="noopener">playstation.com</a>, подтвердите почту по ссылке из письма, и после этого вход на консоли заработает.</p>
+              <p>Чаще всего это происходит на свежих аккаунтах, где ещё не подтверждён email или не приняты новые правила Sony. Войдите в аккаунт через браузер с телефона или ПК на <a href="https://www.playstation.com" target="_blank" rel="noopener">playstation.com</a>, подтвердите почту по ссылке из письма, и после этого вход на консоли заработает. Если с консоли всё равно не грузится PS Store или библиотека, настройте <abbr>DNS</abbr> по <a href="#console-dns">разделу 09</a>.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Section 7: Extra Useful Tips & Store Checklist -->
+    <!-- Section 9: Console DNS (PS Store, Library & Game Unblocks) -->
+    <section class="guide-section" id="console-dns" aria-labelledby="h-dns">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-dns">Пустая библиотека, не открывается PS Store или заблокированы игры (DNS на PS4 и PS5)</h2>
+          <p class="section-opener__lead">Когда на PS4 не грузится библиотека и PS Plus, не начинается скачивание или на PS5 и PS4 не пускает в сетевые игры (Fortnite, Battlefield, Dead by Daylight, Party Animals, вход в Microsoft), помогает ручная смена DNS на приставке.</p>
+        </div>
+
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th>Вариант DNS</th>
+              <th>Адреса (проверяйте по порядку сверху вниз)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Comss.one DNS (для PS Store, библиотеки и сетевых игр)</td>
+              <td>Основной: <code>83.220.169.155</code>, Дополнительный: <code>212.109.195.93</code>. Один из самых стабильных российских сервисов для консолей с обходом сетевых фильтров.</td>
+            </tr>
+            <tr>
+              <td>Для Mortal Kombat 1, Marathon и игровых блокировок</td>
+              <td>Основной: <code>31.192.108.180</code>, Дополнительный: <code>176.99.11.77</code>. Запасная пара, если первая не сработала у вашего провайдера: <code>176.99.11.77</code> и <code>80.78.247.254</code>.</td>
+            </tr>
+            <tr>
+              <td>Electro DNS (резерв для Fortnite, EA FC и онлайн-игр)</td>
+              <td>Основной: <code>78.157.42.100</code>, Дополнительный: <code>78.157.42.101</code>. Подходит, если игра не подключается к серверам подбора матчей.</td>
+            </tr>
+            <tr>
+              <td>Публичные DNS (если домашний провайдер теряет библиотеку)</td>
+              <td>Cloudflare: <code>1.1.1.1</code> и <code>1.0.0.1</code>, Google: <code>8.8.8.8</code> и <code>8.8.4.4</code> или Яндекс: <code>77.88.8.8</code> и <code>77.88.8.1</code>. Помогают при сбоях маршрута у провайдера, но не снимают жёсткие блокировки издателей.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="step-note step-note--spaced" style="margin-bottom:var(--space-xl)">
+          <strong>Про бесплатные игровые DNS:</strong> их стабильность зависит от вашего интернет-провайдера и региона. Периодически такие сервисы меняют адреса или временно отключаются (например, проект <code>xbox-dns.ru</code> с адресами <code>111.88.96.54</code> / <code>111.88.96.55</code> периодически уходит на техработы). Если одна пара не сработала или пропал интернет, сразу переходите к следующей из таблицы или верните в настройках «Автоматически».
+        </div>
+
+        <div class="switcher-scope">
+          <div class="switcher-bar" role="tablist" aria-label="Выбор консоли для настройки DNS">
+            <button type="button" class="switcher-btn" role="tab" id="tab-dns-ps5" aria-selected="true" aria-controls="panel-dns-ps5">Настройка DNS на PS5</button>
+            <button type="button" class="switcher-btn" role="tab" id="tab-dns-ps4" aria-selected="false" aria-controls="panel-dns-ps4">Настройка DNS на PS4</button>
+          </div>
+
+          <div class="console-panel" id="panel-dns-ps5" role="tabpanel" aria-labelledby="tab-dns-ps5">
+            <div class="path-well">
+              <div class="path-well__label">Путь на экране PS5</div>
+              <div class="path-chain">
+                <span class="path-node">Настройки (шестерёнка)</span>
+                <span class="path-sep" aria-hidden="true">/</span>
+                <span class="path-node">Сеть</span>
+                <span class="path-sep" aria-hidden="true">/</span>
+                <span class="path-node">Настройки</span>
+                <span class="path-sep" aria-hidden="true">/</span>
+                <span class="path-node">Настройка подключения к интернету</span>
+                <span class="path-sep" aria-hidden="true">/</span>
+                <span class="path-node path-node--end">Дополнительные настройки (Options)</span>
+              </div>
+              <div class="path-sub">Наведите курсор на вашу сеть Wi-Fi или LAN и нажмите кнопку Options на геймпаде (либо выберите «Настроить вручную»).</div>
+            </div>
+
+            <ol class="steps-list">
+              <li>
+                <div>
+                  <div class="step-title">Выставьте параметры сети вручную</div>
+                  <div class="step-body">
+                    <p>Оставьте <strong>Настройки <abbr>IP</abbr>-адреса: Автоматически</strong>, <strong>Имя хоста <abbr>DHCP</abbr>: Не указывать</strong>, <strong>Настройки <abbr>MTU</abbr>: Автоматически</strong>, <strong>Прокси-сервер: Не использовать</strong>.</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">Переключите DNS на «Вручную»</div>
+                  <div class="step-body">
+                    <p>В поле <strong>Настройки <abbr>DNS</abbr></strong> выберите <strong>Вручную</strong>, введите выбранные <strong>Основной <abbr>DNS</abbr></strong> и <strong>Дополнительный <abbr>DNS</abbr></strong> из таблицы выше.</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">Сохраните и проверьте сеть</div>
+                  <div class="step-body">
+                    <p>Нажмите <strong>Готово</strong> (или <strong>OK</strong>) и выберите <strong>Проверить подключение к интернету</strong>.</p>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="console-panel" id="panel-dns-ps4" role="tabpanel" aria-labelledby="tab-dns-ps4" hidden>
+            <div class="path-well">
+              <div class="path-well__label">Путь на экране PS4</div>
+              <div class="path-chain">
+                <span class="path-node">Настройки</span>
+                <span class="path-sep" aria-hidden="true">/</span>
+                <span class="path-node">Сеть</span>
+                <span class="path-sep" aria-hidden="true">/</span>
+                <span class="path-node">Установить соединение с Интернетом</span>
+                <span class="path-sep" aria-hidden="true">/</span>
+                <span class="path-node">Wi-Fi или LAN</span>
+                <span class="path-sep" aria-hidden="true">/</span>
+                <span class="path-node path-node--end">Специальный</span>
+              </div>
+              <div class="path-sub">На экране выбора способа настройки обязательно выберите «Специальный» (Custom), а не «Простой».</div>
+            </div>
+
+            <ol class="steps-list">
+              <li>
+                <div>
+                  <div class="step-title">Пройдите первые два шага без изменений</div>
+                  <div class="step-body">
+                    <p>Выберите вашу сеть, затем укажите <strong>Настройки <abbr>IP</abbr>-адреса: Автоматически</strong> и <strong>Имя хоста <abbr>DHCP</abbr>: Не указывать</strong>.</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">Укажите выбранные DNS вручную</div>
+                  <div class="step-body">
+                    <p>На шаге <strong>Настройки <abbr>DNS</abbr></strong> нажмите <strong>Вручную</strong> и введите <strong>Основной <abbr>DNS</abbr></strong> и <strong>Дополнительный <abbr>DNS</abbr></strong> из таблицы выше.</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <div class="step-title">Завершите настройку и проверьте соединение</div>
+                  <div class="step-body">
+                    <p>Выберите <strong><abbr>MTU</abbr>: Автоматически</strong>, <strong>Прокси-сервер: Не использовать</strong> и нажмите <strong>Проверить соединение с Интернетом</strong>.</p>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="well-box well-box--accent">
+            <h3>Что сделать сразу после ввода DNS</h3>
+            <p>1. Зайдите на нужный аккаунт и выполните <strong>Восстановить лицензии</strong> (PS5: Настройки, Пользователи и учётные записи, Другое, Восстановить лицензии; PS4: Настройки, Управление учётной записью, Восстановить лицензии). Подождите от 1 до 3 минут.</p>
+            <p>2. Полностью <strong>перезагрузите консоль</strong>, чтобы сбросить старый сетевой кэш.</p>
+          </div>
+          <div class="well-box">
+            <h3>Если ни один DNS не помог</h3>
+            <p>Включите на телефоне режим точки доступа (раздайте мобильный интернет) и подключите консоль к <abbr>Wi-Fi</abbr> смартфона. Откройте библиотеку и запустите скачивание нужных игр. Как только загрузка пойдёт, можно вернуть приставку обратно на домашний интернет.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: Extra Useful Tips & Store Checklist -->
     <section class="guide-section" id="extra" aria-labelledby="h-extra">
       <div class="container">
         <div class="section-opener">
@@ -1833,7 +1992,7 @@ a:hover {
             </tr>
             <tr>
               <td>На иконке игры появился замок</td>
-              <td>Замок значит, что консоль потеряла проверку лицензии. Зайдите на купленный аккаунт, проверьте общий доступ и выполните «Восстановить лицензии» (PS5: Настройки, Пользователи и учётные записи, Другое, Восстановить лицензии; PS4: Настройки, Управление учётной записью, Восстановить лицензии).</td>
+              <td>Замок значит, что консоль потеряла проверку лицензии. Зайдите на купленный аккаунт, проверьте общий доступ и выполните «Восстановить лицензии» (PS5: Настройки, Пользователи и учётные записи, Другое, Восстановить лицензии; PS4: Настройки, Управление учётной записью, Восстановить лицензии). Если замок не уходит или список игр пустой, проверьте <abbr>DNS</abbr> по <a href="#console-dns">разделу 09</a>.</td>
             </tr>
             <tr>
               <td>Можно ли удалить дополнительный аккаунт с консоли после скачивания</td>
@@ -1867,24 +2026,22 @@ a:hover {
 
   <script>
     (function () {
-      var tabs = document.querySelectorAll('.switcher-btn[role="tab"]');
-      var panels = {
-        ps5: document.getElementById('panel-ps5'),
-        ps4: document.getElementById('panel-ps4')
-      };
-      tabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var target = btn.getAttribute('data-target');
-          tabs.forEach(function (t) {
-            var active = t === btn;
-            t.setAttribute('aria-selected', active ? 'true' : 'false');
-          });
-          Object.keys(panels).forEach(function (key) {
-            if (key === target) {
-              panels[key].removeAttribute('hidden');
-            } else {
-              panels[key].setAttribute('hidden', '');
-            }
+      document.querySelectorAll('.switcher-scope').forEach(function (scope) {
+        var tabs = scope.querySelectorAll('.switcher-btn[role="tab"]');
+        var panels = scope.querySelectorAll('.console-panel[role="tabpanel"]');
+        tabs.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('aria-controls');
+            tabs.forEach(function (t) {
+              t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
+            });
+            panels.forEach(function (p) {
+              if (p.id === targetId) {
+                p.removeAttribute('hidden');
+              } else {
+                p.setAttribute('hidden', '');
+              }
+            });
           });
         });
       });

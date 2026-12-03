@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Единое руководство DigitAll Goods для владельцев PlayStation: настройка 2FA, смена и сброс кодов, вход на PS4 и PS5, общий доступ и решение ошибок PSN.">
+  <title>Справочник PlayStation: 2FA, сброс защиты, вход на консоль и ошибки (DigitAll Goods)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+/* Hallmark · v2.0.0 · shape: Index-First · theme: editorial (Cyrillic) · genre: editorial · hero: Banner · imagery: 12 real screenshots + schematic console paths */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: E, Cyrillic requires Sofia Sans Condensed stand-in for Bricolage Grotesque; kept warm stock, heavy ink rules and one green */
+/* Hallmark · waive 37 · two font families only, Sofia Sans Condensed stands in for Bricolage Grotesque · Bricolage lacks Cyrillic glyphs required for Russian PlayStation instructions */
+
+:root {
+  --psn-paper: oklch(97% 0.007 86);
+  --psn-paper-2: oklch(94% 0.010 86);
+  --psn-paper-3: oklch(90% 0.012 84);
+  --psn-ink: oklch(16% 0.012 280);
+  --psn-ink-2: oklch(28% 0.011 280);
+  --psn-muted: oklch(46% 0.010 75);
+  --psn-rule: oklch(84% 0.009 85);
+  --psn-rule-2: oklch(62% 0.010 80);
+  --psn-accent: oklch(46% 0.130 152);
+  --psn-accent-soft: oklch(93% 0.030 152);
+  --psn-accent-ink: oklch(98% 0.005 88);
+  --psn-warn-soft: oklch(94% 0.025 28);
+  --psn-focus: oklch(50% 0.135 152);
+
+  --font-display: "Sofia Sans Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Source Serif 4", ui-serif, Georgia, serif;
+
+  --text-display: clamp(2.75rem, 5.2vw, 4.5rem);
+  --text-display-s: clamp(2rem, 3.6vw, 3rem);
+  --text-section: clamp(1.85rem, 3vw, 2.5rem);
+  --text-title: 1.45rem;
+  --text-lead: 1.25rem;
+  --text-md: 1.0625rem;
+  --text-sm: 0.9375rem;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 88px;
+
+  --rule-hair: 1px;
+  --rule-heavy: 4px;
+  --container-max: 1180px;
+  --measure: 64ch;
+
+  --dur-micro: 120ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: var(--psn-paper);
+  color: var(--psn-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-2xl);
+}
+
+.dg-guide-root {
+  padding-bottom: var(--space-3xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background: color-mix(in oklab, var(--psn-accent) 20%, transparent);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--psn-ink);
+  margin: 0;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+abbr {
+  text-decoration: none;
+}
+
+a {
+  color: var(--psn-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--psn-rule-2);
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+}
+
+a:hover {
+  color: var(--psn-accent);
+  text-decoration-color: var(--psn-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--psn-focus);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: var(--space-md);
+  }
+}
+
+/* Navigation */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background-color: var(--psn-paper);
+  border-bottom: var(--rule-hair) solid var(--psn-rule);
+}
+
+.top-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 60px;
+  flex-wrap: wrap;
+  padding-block: var(--space-xs);
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--psn-ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: var(--psn-ink-2);
+  padding-block: var(--space-2xs);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--psn-accent);
+  border-bottom-color: var(--psn-accent);
+}
+
+.nav-links a:active {
+  color: var(--psn-ink);
+}
+
+/* Hero Banner */
+.hero {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: var(--space-xl);
+  align-items: end;
+}
+
+@media (max-width: 860px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.hero__title {
+  font-size: var(--text-display);
+  line-height: 0.94;
+  max-width: 16ch;
+}
+
+.hero__lead {
+  margin-top: var(--space-md);
+  font-size: var(--text-lead);
+  line-height: 1.4;
+  color: var(--psn-ink);
+  max-width: 46ch;
+}
+
+.hero__actions {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 46px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-hair) solid var(--psn-ink);
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background-color: var(--psn-ink);
+  color: var(--psn-paper);
+}
+
+.btn--primary:hover {
+  background-color: var(--psn-accent);
+  border-color: var(--psn-accent);
+  color: var(--psn-accent-ink);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--psn-ink);
+}
+
+.btn--secondary:hover {
+  background-color: var(--psn-paper-2);
+  color: var(--psn-ink);
+}
+
+.hero__aside {
+  background-color: var(--psn-paper-2);
+  border-top: var(--rule-heavy) solid var(--psn-ink);
+  padding: var(--space-lg);
+}
+
+.hero__aside-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-title);
+  color: var(--psn-ink);
+  margin-bottom: var(--space-xs);
+}
+
+.hero__aside p {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--psn-ink-2);
+}
+
+.hero__aside-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* Index-First Contents */
+.toc-section {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-2xl);
+}
+
+.section-opener {
+  border-top: var(--rule-heavy) solid var(--psn-ink);
+  padding-top: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: baseline;
+}
+
+@media (max-width: 780px) {
+  .section-opener {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+}
+
+.section-opener h2 {
+  font-size: var(--text-section);
+}
+
+.section-opener__lead {
+  font-size: var(--text-lead);
+  line-height: 1.35;
+  color: var(--psn-ink-2);
+}
+
+.index-rows {
+  border-top: var(--rule-hair) solid var(--psn-rule-2);
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.2fr) auto;
+  gap: var(--space-md);
+  align-items: baseline;
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--psn-rule);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.index-row:hover {
+  background-color: var(--psn-paper-2);
+  color: inherit;
+}
+
+.index-row:active {
+  background-color: var(--psn-paper-3);
+}
+
+.index-row__num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-title);
+  color: var(--psn-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.index-row__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-title);
+  color: var(--psn-ink);
+  line-height: 1.05;
+}
+
+.index-row__desc {
+  font-size: var(--text-sm);
+  color: var(--psn-ink-2);
+  line-height: 1.45;
+}
+
+.index-row__action {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--psn-ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+  .index-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: var(--space-xs) var(--space-sm);
+  }
+  .index-row__desc {
+    grid-column: 2;
+  }
+  .index-row__action {
+    grid-column: 2;
+    color: var(--psn-accent);
+  }
+}
+
+/* Guide Sections */
+.guide-section {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-xl);
+}
+
+.split-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-xl);
+  align-items: start;
+  margin-bottom: var(--space-xl);
+}
+
+@media (max-width: 860px) {
+  .split-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+/* Step List */
+.steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step-counter;
+  border-top: var(--rule-hair) solid var(--psn-rule-2);
+}
+
+.steps-list > li {
+  counter-increment: step-counter;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--psn-rule);
+  align-items: start;
+}
+
+.steps-list > li::before {
+  content: counter(step-counter);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 0.9;
+  color: var(--psn-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-title);
+  color: var(--psn-ink);
+  margin-bottom: var(--space-xs);
+}
+
+.step-body p + p {
+  margin-top: var(--space-sm);
+}
+
+.step-note {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--psn-paper-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.step-note--warn {
+  background-color: var(--psn-warn-soft);
+  color: var(--psn-ink);
+}
+
+.step-note--accent {
+  background-color: var(--psn-accent-soft);
+  color: var(--psn-ink);
+}
+
+.step-note--spaced {
+  margin-top: var(--space-lg);
+}
+
+/* Figures / Screenshots */
+.shot-frame {
+  margin: 0;
+  background-color: var(--psn-paper-2);
+  padding: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--psn-rule-2);
+}
+
+.shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid color-mix(in oklab, var(--psn-ink) 12%, transparent);
+  outline-offset: -1px;
+}
+
+.shot-frame figcaption {
+  margin-top: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--psn-muted);
+}
+
+.shots-stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* Recovery 8-step paired stages */
+.recovery-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-xl);
+  padding-block: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--psn-rule-2);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .recovery-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.recovery-stage__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  align-items: start;
+}
+
+@media (max-width: 560px) {
+  .recovery-stage__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.recovery-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recovery-steps li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: start;
+}
+
+.recovery-steps li + li {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--psn-rule);
+}
+
+.recovery-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 0.95;
+  color: var(--psn-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Comparison / Two-column ruled well */
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 720px) {
+  .method-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.well-box {
+  background-color: var(--psn-paper-2);
+  border-top: var(--rule-hair) solid var(--psn-rule-2);
+  padding: var(--space-lg);
+}
+
+.well-box--accent {
+  border-top: var(--rule-heavy) solid var(--psn-accent);
+}
+
+.well-box h3 {
+  font-size: var(--text-title);
+  margin-bottom: var(--space-xs);
+}
+
+.well-box p + p {
+  margin-top: var(--space-sm);
+}
+
+.well-box__meta {
+  color: var(--psn-muted);
+  font-size: var(--text-sm);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: var(--space-3xs) var(--space-xs);
+  background-color: var(--psn-accent);
+  color: var(--psn-accent-ink);
+  margin-top: var(--space-md);
+}
+
+.tag--muted {
+  background-color: var(--psn-paper-3);
+  color: var(--psn-ink);
+}
+
+/* Dark Ink Band for Backup Codes */
+.ink-band {
+  background-color: var(--psn-ink);
+  color: var(--psn-paper);
+  padding-block: var(--space-2xl);
+  margin-top: var(--space-xl);
+}
+
+.ink-band h2, .ink-band h3 {
+  color: var(--psn-paper);
+}
+
+.ink-band .section-opener {
+  border-top-color: var(--psn-paper);
+}
+
+.ink-band .section-opener__lead {
+  color: var(--psn-paper-3);
+}
+
+.ink-band a {
+  color: var(--psn-paper);
+  text-decoration-color: var(--psn-muted);
+}
+
+.ink-band a:hover {
+  color: var(--psn-accent-soft);
+  text-decoration-color: var(--psn-accent-soft);
+}
+
+.code-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: var(--rule-hair) solid var(--psn-muted);
+  margin-bottom: var(--space-xl);
+}
+
+@media (max-width: 780px) {
+  .code-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.code-fact {
+  padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+  border-bottom: var(--rule-hair) solid var(--psn-muted);
+}
+
+@media (min-width: 781px) {
+  .code-fact + .code-fact {
+    padding-left: var(--space-lg);
+    border-left: var(--rule-hair) solid var(--psn-muted);
+  }
+}
+
+.code-fact__num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-display-s);
+  color: var(--psn-paper);
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+}
+
+.code-fact__label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-md);
+  color: var(--psn-paper-3);
+}
+
+.ink-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .ink-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ink-steps__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: ink-step;
+  border-top: var(--rule-hair) solid var(--psn-muted);
+}
+
+.ink-steps__list li {
+  counter-increment: ink-step;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--psn-muted);
+}
+
+.ink-steps__list li::before {
+  content: counter(ink-step);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.65rem;
+  color: var(--psn-accent-soft);
+  line-height: 1;
+}
+
+.ink-steps__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-title);
+  color: var(--psn-paper);
+  margin-bottom: var(--space-xs);
+}
+
+.ink-band .shot-frame {
+  background-color: var(--psn-ink-2);
+  color: var(--psn-paper);
+  border-top-color: var(--psn-muted);
+}
+
+.ink-band .shot-frame figcaption {
+  color: var(--psn-paper-3);
+}
+
+/* Switcher (PS5 / PS4) */
+.switcher-bar {
+  display: inline-flex;
+  border: var(--rule-hair) solid var(--psn-ink);
+  margin-bottom: var(--space-lg);
+}
+
+.switcher-btn {
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  color: var(--psn-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.switcher-btn + .switcher-btn {
+  border-left: var(--rule-hair) solid var(--psn-ink);
+}
+
+.switcher-btn[aria-selected="true"] {
+  background-color: var(--psn-ink);
+  color: var(--psn-paper);
+}
+
+.switcher-btn:hover:not([aria-selected="true"]) {
+  background-color: var(--psn-paper-2);
+}
+
+.switcher-btn:active {
+  background-color: var(--psn-paper-3);
+}
+
+.switcher-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.console-panel[hidden] {
+  display: none;
+}
+
+/* Path Breadcrumb Table (schematic console navigation) */
+.path-well {
+  background-color: var(--psn-paper-2);
+  border-top: var(--rule-heavy) solid var(--psn-ink);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.path-well__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--psn-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.path-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--psn-ink);
+}
+
+.path-node {
+  background-color: var(--psn-paper);
+  border: var(--rule-hair) solid var(--psn-rule-2);
+  padding: var(--space-2xs) var(--space-sm);
+}
+
+.path-node--end {
+  background-color: var(--psn-accent);
+  border-color: var(--psn-accent);
+  color: var(--psn-accent-ink);
+}
+
+.path-sep {
+  color: var(--psn-muted);
+}
+
+.path-sub {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--psn-muted);
+}
+
+/* Troubleshooting FAQ rows */
+.faq-list {
+  border-top: var(--rule-hair) solid var(--psn-rule-2);
+}
+
+.faq-item {
+  padding-block: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--psn-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .faq-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.faq-item--full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.faq-item h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-bottom: var(--space-sm);
+}
+
+.mini-steps {
+  margin: var(--space-md) 0 0;
+  padding-left: var(--space-lg);
+}
+
+.mini-steps li + li {
+  margin-top: var(--space-sm);
+}
+
+/* Checklist & Rules Table */
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: var(--rule-heavy) solid var(--psn-ink);
+  margin-top: var(--space-lg);
+}
+
+.rules-table th {
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--psn-muted);
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: var(--rule-hair) solid var(--psn-rule-2);
+}
+
+.rules-table td {
+  padding: var(--space-md) var(--space-md) var(--space-md) 0;
+  border-bottom: var(--rule-hair) solid var(--psn-rule);
+  vertical-align: top;
+}
+
+.rules-table td:first-child {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-title);
+  color: var(--psn-ink);
+  width: 34%;
+}
+
+@media (max-width: 640px) {
+  .rules-table, .rules-table tbody, .rules-table tr, .rules-table td {
+    display: block;
+    width: 100%;
+  }
+  .rules-table thead {
+    display: none;
+  }
+  .rules-table tr {
+    padding-block: var(--space-md);
+    border-bottom: var(--rule-hair) solid var(--psn-rule);
+  }
+  .rules-table td {
+    border: 0;
+    padding: var(--space-2xs) 0;
+  }
+  .rules-table td:first-child {
+    width: 100%;
+  }
+}
+
+/* Video Band & Footer */
+.video-well {
+  background-color: var(--psn-paper-2);
+  border-top: var(--rule-heavy) solid var(--psn-ink);
+  padding: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.video-well__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.video-well__head h3 {
+  font-size: var(--text-title);
+}
+
+.video-well__link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--psn-ink);
+  border: var(--rule-hair) solid var(--psn-rule-2);
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.footer {
+  margin-top: var(--space-2xl);
+  border-top: var(--rule-heavy) solid var(--psn-ink);
+  padding-top: var(--space-xl);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.footer__wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-display-s);
+  color: var(--psn-ink);
+  line-height: 1;
+}
+
+.footer__desc {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--psn-muted);
+}
+
+.footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: var(--rule-hair) solid var(--psn-rule);
+}
+
+.footer__links li {
+  border-bottom: var(--rule-hair) solid var(--psn-rule);
+}
+
+.footer__links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--space-sm);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+}
+
+.footer__links a:hover {
+  color: var(--psn-accent);
+}
+
+.icon-inline {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: text-bottom;
+}
+  </style>
+</head>
+<body class="dg-guide-root">
+
+  <header class="top-nav">
+    <div class="container top-nav__inner">
+      <a class="brand-mark" href="#top" aria-label="DigitAll Goods, к началу страницы">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="10"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>DigitAll Goods</span>
+      </a>
+      <nav class="nav-links" aria-label="Разделы справочника">
+        <a href="#setup-2fa">Включить 2FA</a>
+        <a href="#backup-codes">Резервные коды</a>
+        <a href="#reset-2fa">Сброс 2FA</a>
+        <a href="#console-login">PS4 и PS5</a>
+        <a href="#console-sharing">Общий доступ</a>
+        <a href="#faq">Ошибки входа</a>
+        <a href="#extra">Игры и замок</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <h1 class="hero__title">Справочник владельца PlayStation</h1>
+          <p class="hero__lead">Понятные пошаговые инструкции без лишних терминов: как включить или сбросить <abbr title="Двухфакторная аутентификация">2FA</abbr>, обновить коды, войти на PS4 и PS5, включить общий доступ и убрать ошибки входа.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#setup-2fa">Настроить 2FA за 3 минуты</a>
+            <a class="btn btn--secondary" href="#reset-2fa">Потеряли коды 2FA</a>
+          </div>
+        </div>
+        <aside class="hero__aside" aria-label="Важное предупреждение">
+          <div class="hero__aside-title">Если сайт выдаёт ошибку</div>
+          <p>Сообщение «Не удалось подключиться к серверу» означает блокировку браузера или сети со стороны Sony. С вашим аккаунтом всё в порядке: откройте решение в два клика.</p>
+          <a class="hero__aside-link" href="#err-server">
+            <span>Перейти к решению ошибки</span>
+            <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Index-First Contents -->
+    <section class="toc-section" aria-labelledby="toc-heading">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="toc-heading">Выберите вашу задачу</h2>
+          <p class="section-opener__lead">Не нужно читать всю страницу целиком: нажмите на нужный пункт, чтобы перейти сразу к шагам.</p>
+        </div>
+
+        <div class="index-rows">
+          <a class="index-row" href="#setup-2fa">
+            <span class="index-row__num">01</span>
+            <span class="index-row__title">Включить 2FA в браузере</span>
+            <span class="index-row__desc">Защита аккаунта через телефон или приложение-аутентификатор и отказ от Passkey</span>
+            <span class="index-row__action">Открыть шаги</span>
+          </a>
+          <a class="index-row" href="#backup-codes">
+            <span class="index-row__num">02</span>
+            <span class="index-row__title">Сменить резервные коды 2FA</span>
+            <span class="index-row__desc">Как выпустить 10 новых одноразовых кодов, если старые закончились или вы передавали доступ</span>
+            <span class="index-row__action">Открыть шаги</span>
+          </a>
+          <a class="index-row" href="#reset-2fa">
+            <span class="index-row__num">03</span>
+            <span class="index-row__title">Сбросить 2FA без кодов и SMS</span>
+            <span class="index-row__desc">Пошаговое восстановление доступа через почту, дату рождения и временный ключ доступа</span>
+            <span class="index-row__action">Открыть шаги</span>
+          </a>
+          <a class="index-row" href="#console-login">
+            <span class="index-row__num">04</span>
+            <span class="index-row__title">Добавить аккаунт на PS5 и PS4</span>
+            <span class="index-row__desc">Куда нажать на приставке, чтобы не создать гостя и правильно ввести код подтверждения</span>
+            <span class="index-row__action">Открыть шаги</span>
+          </a>
+          <a class="index-row" href="#console-sharing">
+            <span class="index-row__num">05</span>
+            <span class="index-row__title">Включить общий доступ</span>
+            <span class="index-row__desc">Чтобы игры и подписка работали на вашем привычном русском профиле</span>
+            <span class="index-row__action">Открыть шаги</span>
+          </a>
+          <a class="index-row" href="#faq">
+            <span class="index-row__num">06</span>
+            <span class="index-row__title">Ошибки при входе в PSN</span>
+            <span class="index-row__desc">«Не удалось подключиться к серверу», неверный пароль, нет письма на почту, не пускает с консоли</span>
+            <span class="index-row__action">Решить ошибку</span>
+          </a>
+          <a class="index-row" href="#extra">
+            <span class="index-row__num">07</span>
+            <span class="index-row__title">Замок на игре, лицензии и чек-лист</span>
+            <span class="index-row__desc">Как скачивать игры, что делать с замком и какие данные нужны для заказа подписки</span>
+            <span class="index-row__action">Читать памятку</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 2FA Setup -->
+    <section class="guide-section" id="setup-2fa" aria-labelledby="h-2fa">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-2fa">Как включить двухфакторную аутентификацию (2FA)</h2>
+          <p class="section-opener__lead">На самой консоли этого раздела больше нет: защита включается только через браузер на телефоне или компьютере.</p>
+        </div>
+
+        <div class="split-step">
+          <ol class="steps-list">
+            <li>
+              <div>
+                <div class="step-title">Откройте страницу управления аккаунтом</div>
+                <div class="step-body">
+                  <p>Перейдите на официальный сайт <a href="https://www.playstation.com/acct/management" target="_blank" rel="noopener">playstation.com/acct/management</a>.</p>
+                  <div class="step-note">Лучше использовать Chrome, Safari, Firefox или Edge. В Яндекс Браузере сайт Sony часто не пускает в аккаунт.</div>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Войдите по почте и паролю</div>
+                <div class="step-body">
+                  <p>Введите адрес электронной почты и пароль от аккаунта <abbr>PSN</abbr>. Если сайт выдал ошибку входа, откройте раздел <a href="#faq">решения ошибок ниже</a>.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Откажитесь от «Ключа доступа» (Passkey)</div>
+                <div class="step-body">
+                  <p>Если на экране появится предложение включить вход по лицу или отпечатку («Ключ доступа»), обязательно нажмите кнопку <strong>«Напомнить позже»</strong>.</p>
+                  <div class="step-note step-note--warn">Если включить ключ доступа вместо обычной <abbr>2FA</abbr>, вы не сможете получать резервные коды, которые нужны для подтверждения входа и оформления подписок.</div>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Откройте раздел безопасности</div>
+                <div class="step-body">
+                  <p>В меню аккаунта перейдите в пункт «Безопасность» (Security), найдите строку «Двухэтапная аутентификация» (2-Step Verification) и нажмите «Активировать» или «Edit» (Изменить).</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Подключите приложение-аутентификатор</div>
+                <div class="step-body">
+                  <p>Отсканируйте <abbr>QR</abbr>-код на экране через приложение на телефоне (или скопируйте секретный ключ вручную) и введите 6-значный код для подтверждения.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="shots-stack">
+            <figure class="shot-frame">
+              <img src="assets/shot-01.webp" width="520" height="501" alt="Экран PlayStation с предложением создать ключ доступа: кнопка Создать ключ доступа перечёркнута, нужно нажать Напомнить позже">
+              <figcaption>Шаг 3. Не нажимайте «Создать ключ доступа», выберите нижнюю кнопку «Напомнить позже».</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img src="assets/shot-02.webp" width="560" height="141" alt="Раздел 2-Step Verification в личном кабинете Sony: кнопка Edit и строка Backup Codes">
+              <figcaption>Шаг 4. Кнопка Edit справа меняет способ защиты, а строка Backup Codes ниже открывает резервные коды.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="well-box well-box--accent">
+            <h3>Приложение-аутентификатор</h3>
+            <p>Коды генерируются прямо в телефоне без интернета и без задержек. Подойдёт любое бесплатное приложение из App Store или Google Play: <strong>Google Authenticator</strong>, <strong>Microsoft Authenticator</strong> или <strong>2FAS Auth</strong>.</p>
+            <span class="tag">Рекомендуем</span>
+          </div>
+          <div class="well-box">
+            <h3>SMS на номер телефона</h3>
+            <p>На российские и некоторые зарубежные номера сообщения от Sony нередко перестают приходить. Если выбрать SMS, можно потерять быстрый доступ к аккаунту.</p>
+            <span class="tag tag--muted">Не советуем</span>
+          </div>
+        </div>
+
+        <div class="video-well">
+          <div class="video-well__head">
+            <div>
+              <h3>Видеоинструкция по настройке 2FA</h3>
+              <p>Полное прохождение всех шагов на экране.</p>
+            </div>
+            <a class="video-well__link" href="https://vk.ru/club131247775?z=video-131247775_456239298" target="_blank" rel="noopener">Открыть видео в VK</a>
+          </div>
+          <div class="video-frame">
+            <iframe
+              src="https://vk.ru/video_ext.php?oid=-131247775&amp;id=456239298&amp;autoplay=0"
+              title="Видеоинструкция по включению 2FA в PlayStation"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Backup Codes (Dark Ink Band) -->
+    <section class="ink-band" id="backup-codes" aria-labelledby="h-codes">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-codes">Как сохранить и сменить резервные коды 2FA</h2>
+          <p class="section-opener__lead">Сразу после включения защиты Sony покажет список запасных кодов. Сохраните их и обновляйте после передачи доступа.</p>
+        </div>
+
+        <div class="code-facts">
+          <div class="code-fact">
+            <div class="code-fact__num">10 кодов</div>
+            <div class="code-fact__label">выдаёт Sony за один раз в настройках безопасности</div>
+          </div>
+          <div class="code-fact">
+            <div class="code-fact__num">1 вход</div>
+            <div class="code-fact__label">срок жизни каждого кода, использованный код сразу сгорает</div>
+          </div>
+          <div class="code-fact">
+            <div class="code-fact__num">30 сек</div>
+            <div class="code-fact__label">чтобы выпустить новый набор и полностью отменить старые коды</div>
+          </div>
+        </div>
+
+        <div class="ink-steps">
+          <ol class="ink-steps__list">
+            <li>
+              <div>
+                <div class="ink-steps__title">Откройте личный кабинет Sony</div>
+                <p>Перейдите на <a href="https://www.playstation.com/acct/management" target="_blank" rel="noopener">playstation.com/acct/management</a> в браузере и войдите в аккаунт.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="ink-steps__title">Зайдите в раздел резервных кодов</div>
+                <p>Откройте «Безопасность» (Security), затем «Двухэтапная аутентификация» (2-Step Verification) и нажмите на строку «Резервные коды» (Backup Codes).</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="ink-steps__title">Выпустите новый список</div>
+                <p>Нажмите «Получить новые коды» (Get New Backup Codes). При необходимости подтвердите действие паролем или текущим кодом из приложения.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="ink-steps__title">Сохраните новые и забудьте про старые</div>
+                <p>Сфотографируйте или скопируйте новые 10 кодов. Как только они появятся на экране, весь старый список автоматически аннулируется.</p>
+              </div>
+            </li>
+          </ol>
+
+          <figure class="shot-frame">
+            <img src="assets/shot-02.webp" width="560" height="141" alt="Строка Backup Codes внутри меню 2-Step Verification">
+            <figcaption>Нажмите на строку Backup Codes под статусом защиты: там видно, какие коды уже использованы, и есть кнопка выпуска новых.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Reset 2FA without codes -->
+    <section class="guide-section" id="reset-2fa" aria-labelledby="h-reset-2fa">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-reset-2fa">Как сбросить 2FA, если нет резервных кодов и доступа к приложению</h2>
+          <p class="section-opener__lead">Если коды потерялись или перестали приходить SMS, доступ можно вернуть через почту с помощью временного ключа доступа.</p>
+        </div>
+
+        <div class="step-note step-note--accent" style="margin-bottom:var(--space-xl)">
+          <strong>Что понадобится заранее:</strong> доступ к электронной почте от аккаунта <abbr>PSN</abbr> и дата рождения (или ответ на контрольный вопрос), которые вы указывали при регистрации. Если не можете вспомнить эти данные, обратитесь в поддержку или к продавцу аккаунта.
+        </div>
+
+        <!-- Stage 1-2 -->
+        <div class="recovery-stage">
+          <ol class="recovery-steps">
+            <li>
+              <span class="recovery-num">1</span>
+              <div>
+                <div class="step-title">Нажмите «Проблемы при входе?»</div>
+                <p>Откройте страницу входа PlayStation в браузере (например, на <a href="https://www.playstation.com" target="_blank" rel="noopener">playstation.com</a>) и под кнопкой «Далее» нажмите ссылку <strong>«Проблемы при входе?»</strong>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="recovery-num">2</span>
+              <div>
+                <div class="step-title">Выберите восстановление учётной записи</div>
+                <p>На следующем экране нажмите верхнюю ссылку <strong>«Восстановление учётной записи»</strong>.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="recovery-stage__pair">
+            <figure class="shot-frame">
+              <img src="assets/shot-03.webp" width="480" height="491" alt="Экран входа PlayStation с обведённой ссылкой Проблемы при входе">
+              <figcaption>Шаг 1. Ссылка «Проблемы при входе?» под полем почты.</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img src="assets/shot-04.webp" width="480" height="374" alt="Экран Проблемы при входе с обведённой строкой Восстановление учётной записи">
+              <figcaption>Шаг 2. Пункт «Восстановление учётной записи».</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Stage 3-4 -->
+        <div class="recovery-stage">
+          <ol class="recovery-steps">
+            <li>
+              <span class="recovery-num">3</span>
+              <div>
+                <div class="step-title">Введите почту и отправьте ссылку</div>
+                <p>Укажите email от вашего аккаунта <abbr>PSN</abbr> в поле «Идентификатор входа в сеть» и нажмите <strong>«Отправить ссылку»</strong>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="recovery-num">4</span>
+              <div>
+                <div class="step-title">Дождитесь уведомления об отправке</div>
+                <p>Когда появится экран «На вашу электронную почту должно прийти сообщение от нас», откройте почтовый ящик. Если письма нет, проверьте папки «Спам» и «Промоакции».</p>
+              </div>
+            </li>
+          </ol>
+          <div class="recovery-stage__pair">
+            <figure class="shot-frame">
+              <img src="assets/shot-05.webp" width="480" height="475" alt="Форма ввода адреса электронной почты и кнопка Отправить ссылку">
+              <figcaption>Шаг 3. Ввод почты аккаунта PSN.</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img src="assets/shot-06.webp" width="480" height="679" alt="Экран подтверждения: На вашу электронную почту должно прийти сообщение от нас">
+              <figcaption>Шаг 4. Письмо отправлено на почту.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Stage 5-6 -->
+        <div class="recovery-stage">
+          <ol class="recovery-steps">
+            <li>
+              <span class="recovery-num">5</span>
+              <div>
+                <div class="step-title">Откройте письмо и нажмите кнопку</div>
+                <p>В письме «Уведомление об изменении пароля» нажмите синюю кнопку <strong>«Восстановить учётную запись»</strong> (ссылка действует 24 часа).</p>
+              </div>
+            </li>
+            <li>
+              <span class="recovery-num">6</span>
+              <div>
+                <div class="step-title">Подтвердите личность без телефона</div>
+                <p>Раскройте выпадающий список способов подтверждения и вместо номера телефона выберите <strong>«Дата рождения»</strong> или <strong>«Контрольный вопрос»</strong>.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="recovery-stage__pair">
+            <figure class="shot-frame">
+              <img src="assets/shot-07.webp" width="480" height="431" alt="Письмо от Sony с синей кнопкой Восстановить учётную запись">
+              <figcaption>Шаг 5. Кнопка в письме от Sony.</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img src="assets/shot-08.webp" width="480" height="624" alt="Выпадающий список способа подтверждения: выделены Контрольный вопрос и Дата рождения">
+              <figcaption>Шаг 6. Выберите дату рождения или контрольный вопрос.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Stage 7-8 -->
+        <div class="recovery-stage">
+          <ol class="recovery-steps">
+            <li>
+              <span class="recovery-num">7</span>
+              <div>
+                <div class="step-title">Создайте ключ доступа как временный пропуск</div>
+                <p>Нажмите синюю кнопку <strong>«Создать ключ доступа»</strong>. На компьютере браузер предложит задать короткий <abbr>PIN</abbr>-код (6 цифр), а на телефоне попросит подтвердить вход отпечатком пальца или <abbr>Face ID</abbr>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="recovery-num">8</span>
+              <div>
+                <div class="step-title">Войдите по ключу и настройте обычную 2FA заново</div>
+                <p>Снова откройте сайт PS Store и введите только почту: пароль не понадобится, система попросит подтвердить вход вашим отпечатком, <abbr>Face ID</abbr> или <abbr>PIN</abbr>-кодом.</p>
+                <div class="step-note step-note--warn"><strong>Что сделать сразу после входа:</strong> зайдите в «Безопасность» и выключите ключ доступа (Passkey), при отключении Sony предложит задать новый пароль. После этого <strong>обязательно</strong> снова включите двухфакторную аутентификацию (<abbr>2FA</abbr>) и сохраните новые 10 резервных кодов (разделы 01 и 02).</div>
+              </div>
+            </li>
+          </ol>
+          <div class="recovery-stage__pair">
+            <figure class="shot-frame">
+              <img src="assets/shot-09.webp" width="480" height="538" alt="Экран восстановления учётной записи с выделенной кнопкой Создать ключ доступа">
+              <figcaption>Шаг 7. Нажмите «Создать ключ доступа».</figcaption>
+            </figure>
+            <figure class="shot-frame">
+              <img src="assets/shot-10.webp" width="480" height="279" alt="Окно Google Менеджера паролей: Создайте PIN-код для восстановления">
+              <figcaption>Шаг 7 (на ПК). Задайте 6-значный PIN-код (на телефоне будет Face ID или отпечаток).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Add Account to PS5 / PS4 -->
+    <section class="guide-section" id="console-login" aria-labelledby="h-console">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-console">Как добавить аккаунт на консоль PS5 и PS4</h2>
+          <p class="section-opener__lead">Выберите вашу модель приставки: интерфейс и названия пунктов немного отличаются.</p>
+        </div>
+
+        <div class="switcher-bar" role="tablist" aria-label="Выбор модели консоли">
+          <button type="button" class="switcher-btn" role="tab" id="tab-ps5" aria-selected="true" aria-controls="panel-ps5" data-target="ps5">PlayStation 5</button>
+          <button type="button" class="switcher-btn" role="tab" id="tab-ps4" aria-selected="false" aria-controls="panel-ps4" data-target="ps4">PlayStation 4</button>
+        </div>
+
+        <!-- PS5 Panel -->
+        <div class="console-panel" id="panel-ps5" role="tabpanel" aria-labelledby="tab-ps5">
+          <div class="path-well">
+            <div class="path-well__label">Путь на экране PS5</div>
+            <div class="path-chain">
+              <span class="path-node">Аватар (правый верхний угол)</span>
+              <span class="path-sep" aria-hidden="true">/</span>
+              <span class="path-node">Сменить пользователя</span>
+              <span class="path-sep" aria-hidden="true">/</span>
+              <span class="path-node">Добавить пользователя</span>
+              <span class="path-sep" aria-hidden="true">/</span>
+              <span class="path-node path-node--end">Начать</span>
+            </div>
+            <div class="path-sub">На английском: Switch User, затем Add User, затем Get Started</div>
+          </div>
+
+          <ol class="steps-list">
+            <li>
+              <div>
+                <div class="step-title">Создайте постоянного пользователя, не гостя</div>
+                <div class="step-body">
+                  <p>Выберите «Добавить пользователя» и нажмите «Начать». Никогда не выбирайте «Играть как гость (Одноразовый гость)»: такой профиль удалится после выключения консоли, и игры перестанут работать.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Введите логин и пароль вручную</div>
+                <div class="step-body">
+                  <p>Примите условия лицензионного соглашения. На экране входа нажмите поле ввода почты и пароля (или выберите «Войти вручную», если консоль показывает только <abbr>QR</abbr>-код) и введите данные от аккаунта <abbr>PSN</abbr>.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Подтвердите вход кодом 2FA</div>
+                <div class="step-body">
+                  <p>Введите 6-значный код из приложения-аутентификатора. Если входите по запасному коду, нажмите под полем ввода ссылку «Не удаётся получить код?» и введите один из 10 резервных кодов.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Включите общий доступ при первом входе</div>
+                <div class="step-body">
+                  <p>После входа PS5 предложит включить «Общий доступ к консоли и автономную игру». Нажмите «Включить», чтобы купленные игры запускались на вашем основном профиле.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- PS4 Panel -->
+        <div class="console-panel" id="panel-ps4" role="tabpanel" aria-labelledby="tab-ps4" hidden>
+          <div class="path-well">
+            <div class="path-well__label">Путь на экране PS4</div>
+            <div class="path-chain">
+              <span class="path-node">Удерживать кнопку PS (или Питание)</span>
+              <span class="path-sep" aria-hidden="true">/</span>
+              <span class="path-node">Сменить пользователя</span>
+              <span class="path-sep" aria-hidden="true">/</span>
+              <span class="path-node">Новый пользователь</span>
+              <span class="path-sep" aria-hidden="true">/</span>
+              <span class="path-node path-node--end">Создать пользователя</span>
+            </div>
+            <div class="path-sub">На английском: Switch User, затем New User, затем Create a User</div>
+          </div>
+
+          <ol class="steps-list">
+            <li>
+              <div>
+                <div class="step-title">Нажмите «Создать пользователя»</div>
+                <div class="step-body">
+                  <p>Не путайте с кнопкой «Играть как гость»: гостевой вход не сохраняет аккаунт в памяти PS4. Выбирайте только «Создать пользователя» и примите соглашение.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Введите почту и пароль PSN</div>
+                <div class="step-body">
+                  <p>На экране «Войти в PlayStation Network» укажите email (идентификатор входа в сеть) и пароль от аккаунта, затем нажмите «Войти в сеть» (Sign In).</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Введите код 2FA или резервный код</div>
+                <div class="step-body">
+                  <p>Укажите код из приложения-аутентификатора или нажмите кнопку выбора резервного кода, если используете запасной список.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Активируйте консоль как основную</div>
+                <div class="step-body">
+                  <p>Когда PS4 спросит «Активировать как основную систему PS4?», нажмите «Активировать» (Activate). После этого игры и подписка заработают на всех остальных профилях приставки.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Console Sharing -->
+    <section class="guide-section" id="console-sharing" aria-labelledby="h-sharing">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-sharing">Как включить общий доступ на аккаунте</h2>
+          <p class="section-opener__lead">Общий доступ позволяет скачивать игры с дополнительного (например, турецкого или украинского) аккаунта, а играть и получать трофеи на своём основном русском профиле.</p>
+        </div>
+
+        <div class="method-grid">
+          <div class="well-box well-box--accent">
+            <h3>PS5: Общий доступ к консоли и автономная игра</h3>
+            <p>Зайдите на консоли в <strong>тот аккаунт, где куплены игры или подписка</strong>, и откройте: Настройки (шестерёнка справа вверху), Пользователи и учётные записи, Другое, Общий доступ к консоли и автономная игра, Включить.</p>
+            <p class="well-box__meta">На английском: Settings, Users and Accounts, Other, Console Sharing and Offline Play, Enable.</p>
+            <span class="tag">PlayStation 5</span>
+          </div>
+          <div class="well-box well-box--accent">
+            <h3>PS4: Активация как основной системы PS4</h3>
+            <p>Зайдите на консоли в <strong>тот аккаунт, где куплены игры или подписка</strong>, и откройте: Настройки, Управление учётной записью, Активировать как основную систему PS4, Активировать.</p>
+            <p class="well-box__meta">На английском: Settings, Account Management, Activate as Your Primary PS4, Activate.</p>
+            <span class="tag">PlayStation 4</span>
+          </div>
+        </div>
+
+        <div class="step-note step-note--spaced">
+          <strong>Важное правило Sony:</strong> одновременно общий доступ можно включить только на одной PS5 и одной PS4. Если на экране написано, что уже активирована другая консоль, отключите её на старой приставке или сделайте сброс всех устройств в личном кабинете Sony (доступно раз в 6 месяцев).
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Troubleshooting FAQ -->
+    <section class="guide-section" id="faq" aria-labelledby="h-faq">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-faq">Не получается войти? Решение частых проблем</h2>
+          <p class="section-opener__lead">Собрали все частые сбои PlayStation от самых популярных к редким: без сложных терминов.</p>
+        </div>
+
+        <div class="faq-list">
+          <!-- FAQ 1 -->
+          <article class="faq-item" id="err-server">
+            <div>
+              <h3>1. «Не удалось подключиться к серверу» / «Can’t connect to the server»</h3>
+              <p>Это <strong>не ошибка аккаунта</strong>. Защита сайта PlayStation временно заблокировала ваш браузер, домашний интернет или IP-адрес. Идите по шагам, обычно срабатывает уже первый или второй:</p>
+              <ol class="mini-steps">
+                <li><strong>Смените браузер или откройте «Инкогнито».</strong> Закройте Яндекс Браузер (в нём Sony не пускает чаще всего) и войдите через Chrome, Safari, Edge или Firefox в режиме Инкогнито. Если заходите в обычной вкладке, очистите куки и кэш для <code>sony.com</code> и <code>playstation.com</code>.</li>
+                <li><strong>Переключитесь на мобильный интернет.</strong> Выключите Wi-Fi на телефоне (или раздайте мобильный интернет на компьютер) и попробуйте снова.</li>
+                <li><strong>Проверьте VPN.</strong> Если VPN включён, выключите его и обновите страницу. Если вы без VPN, а сайт всё равно не пускает, включите зарубежный VPN (Европа, Турция, США) и заново откройте страницу входа.</li>
+                <li><strong>Попробуйте другое устройство.</strong> Зайдите с телефона вместо ПК (или наоборот). В крайнем случае попросите войти близкого человека со своего телефона.</li>
+                <li><strong>Крайний вариант: смена DNS.</strong> Если ничего не помогло, пропишите в настройках сети телефона или роутера публичные DNS: <code>8.8.8.8</code> / <code>8.8.4.4</code> (Google) или <code>1.1.1.1</code> / <code>1.0.0.1</code> (Cloudflare) и перезагрузите подключение.</li>
+              </ol>
+            </div>
+            <figure class="shot-frame">
+              <img src="assets/shot-11.webp" width="480" height="665" alt="Экран входа PlayStation с красной плашкой: Не удалось подключиться к серверу">
+              <figcaption>Так выглядит сетевая блокировка Sony. Помогает смена браузера, Инкогнито или переключение на мобильный интернет.</figcaption>
+            </figure>
+          </article>
+
+          <!-- FAQ 2 -->
+          <article class="faq-item">
+            <div>
+              <h3>2. «Введён неправильный идентификатор входа в сеть или пароль»</h3>
+              <p>Причины здесь бывают две: ошибка в наборе данных или блокировка со стороны сети (как в пункте 1).</p>
+              <ol class="mini-steps">
+                <li><strong>Проверьте пробелы и раскладку.</strong> При копировании в конце почты или пароля часто остаётся лишний пробел: сотрите последний символ или введите пароль вручную.</li>
+                <li><strong>Не путайте пароли.</strong> Убедитесь, что вводите пароль именно от <strong>аккаунта PSN</strong>, а не от электронной почты.</li>
+                <li><strong>Сбросьте пароль через сайт.</strong> Если данные точно верные, но ошибка не уходит, нажмите на экране входа ссылку «Проблемы при входе?» и восстановите пароль через письмо на почту.</li>
+              </ol>
+            </div>
+            <figure class="shot-frame">
+              <img src="assets/shot-12.webp" width="363" height="424" alt="Экран входа PlayStation с ошибкой неправильного идентификатора входа и выделенной ссылкой Проблемы при входе">
+              <figcaption>Если логин и пароль точно правильные, нажмите «Проблемы при входе?» внизу экрана для сброса пароля.</figcaption>
+            </figure>
+          </article>
+
+          <!-- FAQ 3 -->
+          <article class="faq-item faq-item--full">
+            <div>
+              <h3>3. Не приходит письмо или код на почту</h3>
+              <ol class="mini-steps">
+                <li>Откройте папки «Спам», «Промоакции» и «Рассылки», затем обновите почтовый ящик и подождите пару минут.</li>
+                <li>Проверьте, нет ли в почте уже старого письма вроде <em>«Account registration confirmation»</em> (если аккаунт новый и почта ещё не подтверждена).</li>
+                <li>Если письмо так и не приходит, запросите вход или повторную отправку через другой браузер (Инкогнито) или с мобильного интернета (как в пункте 1).</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- FAQ 4 -->
+          <article class="faq-item faq-item--full">
+            <div>
+              <h3>4. Не входит в аккаунт или в PlayStation Network с самой консоли</h3>
+              <p>Чаще всего это происходит на свежих аккаунтах, где ещё не подтверждён email или не приняты новые правила Sony. Войдите в аккаунт через браузер с телефона или ПК на <a href="https://www.playstation.com" target="_blank" rel="noopener">playstation.com</a>, подтвердите почту по ссылке из письма, и после этого вход на консоли заработает.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Extra Useful Tips & Store Checklist -->
+    <section class="guide-section" id="extra" aria-labelledby="h-extra">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-extra">Памятка после настройки: игры, замок и заказ подписок</h2>
+          <p class="section-opener__lead">Ответы на четыре вопроса, которые чаще всего возникают уже после добавления аккаунта на приставку.</p>
+        </div>
+
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th>Ситуация</th>
+              <th>Что делать</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Как скачать игру и играть со своего русского профиля</td>
+              <td>Скачивать игру нужно <strong>из библиотеки того аккаунта, где она куплена</strong> (в русском PS Store многих игр просто нет). После начала загрузки переключитесь на свой основной профиль: играть и получать трофеи можно на нём.</td>
+            </tr>
+            <tr>
+              <td>На иконке игры появился замок</td>
+              <td>Замок значит, что консоль потеряла проверку лицензии. Зайдите на купленный аккаунт, проверьте общий доступ и выполните «Восстановить лицензии» (PS5: Настройки, Пользователи и учётные записи, Другое, Восстановить лицензии; PS4: Настройки, Управление учётной записью, Восстановить лицензии).</td>
+            </tr>
+            <tr>
+              <td>Можно ли удалить дополнительный аккаунт с консоли после скачивания</td>
+              <td><strong>Нет.</strong> Если удалить пользователя с приставки, общий доступ отключится и все игры с этого аккаунта закроются замком. Просто переключитесь на свой основной профиль и не трогайте дополнительный.</td>
+            </tr>
+            <tr>
+              <td>Что прислать продавцу для покупки PS Plus или игры</td>
+              <td>Подготовьте 4 вещи: <strong>почту</strong> от <abbr>PSN</abbr>, <strong>пароль от <abbr>PSN</abbr></strong> (не от почты), <strong>1 или 2 свежих резервных кода <abbr>2FA</abbr></strong> и при необходимости <strong>дату рождения</strong> из профиля. После выполнения заказа вы можете сменить пароль и выпустить новые резервные коды по разделу 02.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__wordmark">DigitAll Goods</div>
+        <p class="footer__desc">Цифровые игры и подписки для PlayStation и Xbox. Если инструкция не помогла, напишите в личные сообщения: разберём ваш случай.</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://t.me/dg_nik_adm" target="_blank" rel="noopener"><span>Связаться со мной (@dg_nik_adm)</span><span>Telegram</span></a></li>
+        <li><a href="https://t.me/DigitAllGoods" target="_blank" rel="noopener"><span>Канал магазина DigitAll Goods</span><span>Telegram</span></a></li>
+        <li><a href="https://t.me/DigitAllGoods/158" target="_blank" rel="noopener"><span>Цены на подписки PS Plus и EA Play</span><span>Прайс</span></a></li>
+        <li><a href="https://t.me/DigitAllGoods/927" target="_blank" rel="noopener"><span>Цены на Xbox Game Pass Ultimate</span><span>Прайс</span></a></li>
+        <li><a href="https://t.me/+wvNktiyzUsgzNTRi" target="_blank" rel="noopener"><span>Отзывы о работе</span><span>Канал</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.switcher-btn[role="tab"]');
+      var panels = {
+        ps5: document.getElementById('panel-ps5'),
+        ps4: document.getElementById('panel-ps4')
+      };
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-target');
+          tabs.forEach(function (t) {
+            var active = t === btn;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          Object.keys(panels).forEach(function (key) {
+            if (key === target) {
+              panels[key].removeAttribute('hidden');
+            } else {
+              panels[key].setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

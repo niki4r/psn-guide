@@ -1118,6 +1118,7 @@ a:hover {
         <a href="#backup-codes">Коды</a>
         <a href="#reset-2fa">Сброс 2FA</a>
         <a href="#change-password">Пароль и почта</a>
+        <a href="#disable-passkey">Passkey</a>
         <a href="#console-login">PS4 и PS5</a>
         <a href="#console-sharing">Общий доступ</a>
         <a href="#faq">Ошибки</a>
@@ -1189,32 +1190,38 @@ a:hover {
             <span class="index-row__desc">Перенос аккаунта на новый email через браузер, PS5 или PS4 и подтверждение по письму</span>
             <span class="index-row__action">Открыть шаги</span>
           </a>
-          <a class="index-row" href="#console-login">
+          <a class="index-row" href="#disable-passkey">
             <span class="index-row__num">06</span>
+            <span class="index-row__title">Отключить Passkey (ключ доступа) PSN</span>
+            <span class="index-row__desc">Как убрать вход по Face ID / отпечатку / QR-коду и вернуть обычный пароль с 2FA</span>
+            <span class="index-row__action">Открыть шаги</span>
+          </a>
+          <a class="index-row" href="#console-login">
+            <span class="index-row__num">07</span>
             <span class="index-row__title">Добавить аккаунт на PS5 и PS4</span>
             <span class="index-row__desc">Куда нажать на приставке, чтобы не создать гостя и правильно ввести код подтверждения</span>
             <span class="index-row__action">Открыть шаги</span>
           </a>
           <a class="index-row" href="#console-sharing">
-            <span class="index-row__num">07</span>
+            <span class="index-row__num">08</span>
             <span class="index-row__title">Включить общий доступ</span>
             <span class="index-row__desc">Чтобы игры и подписка работали на вашем привычном русском профиле</span>
             <span class="index-row__action">Открыть шаги</span>
           </a>
           <a class="index-row" href="#faq">
-            <span class="index-row__num">08</span>
+            <span class="index-row__num">09</span>
             <span class="index-row__title">Ошибки при входе в PSN</span>
             <span class="index-row__desc">«Не удалось подключиться к серверу», неверный пароль, нет письма на почту, не пускает с консоли</span>
             <span class="index-row__action">Решить ошибку</span>
           </a>
           <a class="index-row" href="#console-dns">
-            <span class="index-row__num">09</span>
+            <span class="index-row__num">10</span>
             <span class="index-row__title">Пустая библиотека, PS Store и DNS</span>
             <span class="index-row__desc">Не грузит магазин или библиотеку на PS4, заблокированы Fortnite, MK1 и другие игры</span>
             <span class="index-row__action">Настроить DNS</span>
           </a>
           <a class="index-row" href="#extra">
-            <span class="index-row__num">10</span>
+            <span class="index-row__num">11</span>
             <span class="index-row__title">Замок на игре, лицензии и чек-лист</span>
             <span class="index-row__desc">Как скачивать игры, что делать с замком и какие данные нужны для заказа подписки</span>
             <span class="index-row__action">Читать памятку</span>
@@ -1620,7 +1627,65 @@ a:hover {
       </div>
     </section>
 
-    <!-- Section 6: Add Account to PS5 / PS4 -->
+    <!-- Section 6: Disable Passkey -->
+    <section class="guide-section" id="disable-passkey" aria-labelledby="h-passkey">
+      <div class="container">
+        <div class="section-opener">
+          <h2 id="h-passkey">Как отключить Passkey (ключ доступа) PSN</h2>
+          <p class="section-opener__lead">Если вместо пароля Sony просит ключ доступа (Face ID, отпечаток пальца или QR-код), его можно отключить в настройках безопасности и вернуть обычный вход по паролю и 2FA.</p>
+        </div>
+
+        <div class="split-step">
+          <ol class="steps-list">
+            <li>
+              <div>
+                <div class="step-title">Откройте личный кабинет Sony</div>
+                <div class="step-body">
+                  <p>Зайдите на <a href="https://www.playstation.com/acct/management" target="_blank" rel="noopener">playstation.com/acct/management</a> в браузере (или в приложении PlayStation App: «Настройки» → «Управление учётной записью») и войдите в аккаунт.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Перейдите в раздел «Безопасность»</div>
+                <div class="step-body">
+                  <p>В меню слева откройте «Безопасность» (Security) и найдите пункт «Вход с помощью ключа доступа» (Sign in with Passkey) или «Управление ключами доступа» (Manage Passkeys).</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Удалите ключ доступа</div>
+                <div class="step-body">
+                  <p>Нажмите «Изменить» (Edit) и выберите «Удалить» (Remove) рядом с активным ключом доступа либо «Деактивировать» (Deactivate), чтобы полностью вернуться ко входу по паролю.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="step-title">Задайте новый пароль и включите 2FA</div>
+                <div class="step-body">
+                  <p>Если система попросит придумать новый пароль — введите и сохраните его (старый пароль после включения Passkey не действует). Затем сразу включите <a href="#setup-2fa">двухфакторную аутентификацию (2FA)</a>, чтобы аккаунт оставался под защитой.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="shots-stack">
+            <div class="well-box well-box--accent">
+              <h3>Если нет доступа к Passkey</h3>
+              <p>На экране входа нажмите «Не удаётся войти с помощью ключа доступа» (Can't Sign In with Passkey) и выберите вход или восстановление через электронную почту. После входа сразу удалите старый ключ в разделе «Безопасность». Если экран всё равно запрашивает ключ — напишите в поддержку PlayStation, чтобы они отправили ссылку для сброса.</p>
+            </div>
+            <div class="well-box">
+              <h3>Зачем отключать Passkey</h3>
+              <p>Пока активен ключ доступа, вход по обычному паролю и резервным кодам 2FA не работает (из-за этого менеджер не сможет войти в аккаунт для покупки игры или подписки). После отключения Passkey купленные игры и общий доступ на консоли не пропадают.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Add Account to PS5 / PS4 -->
     <section class="guide-section" id="console-login" aria-labelledby="h-console">
       <div class="container">
         <div class="section-opener">

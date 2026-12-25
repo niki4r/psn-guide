@@ -2416,10 +2416,19 @@ html[data-theme="dark"] .index-row:hover {
 }
 
 .mini-steps li {
-  padding: 10px 12px;
+  display: block;
+  position: relative;
+  padding: 11px 14px 11px 46px;
   background-color: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 10px;
+}
+
+.mini-steps li::before {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  margin-top: 0;
 }
 
 /* Click-to-copy DNS / technical code chips */
@@ -2610,8 +2619,13 @@ html[data-theme="dark"] .index-row:hover {
   }
 
   .mini-steps li {
-    padding: 9px 10px;
+    padding: 10px 12px 10px 42px;
     font-size: 0.94rem;
+  }
+
+  .mini-steps li::before {
+    left: 10px;
+    top: 11px;
   }
 
   .back-top-btn {
